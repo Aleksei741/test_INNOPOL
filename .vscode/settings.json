@@ -1,0 +1,31 @@
+{
+    "files.associations": {
+        "stm32f1xx_hal.h": "c",
+        "stm32f1xx_hal_gpio.h": "c",
+        "usbd_custom_hid_if.h": "c",
+        "systemclock.h": "c",
+        "usbd_core.h": "c",
+        "main.h": "c",
+        "usbd_def.h": "c",
+        "usbd_customhid.h": "c",
+        "usbd_ctlreq.h": "c",
+        "usbd_ioreq.h": "c",
+        "gpio.h": "c",
+        "usbd_conf.h": "c",
+        "usb_device.h": "c",
+        "usbd_desc.h": "c",
+        "usart1.h": "c",
+        "task.h": "c",
+        "stm32f1xx_hal_usart.h": "c",
+        "bit": "c",
+        "compare": "c",
+        "limits": "c",
+        "new": "c",
+        "datalink.h": "c",
+        "typeinfo": "c"
+    },    
+    "cmake.configureSettings": {
+    "CMAKE_TOOLCHAIN_FILE": "${workspaceFolder}/arm-none-eabi-gcc.cmake"
+    }, 
+    "cmake.buildDirectory": "${workspaceFolder}/build"
+}

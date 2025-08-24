@@ -1,0 +1,56 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "STM32 Debug (OpenOCD)",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/INNOPOL_test.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "gdbPath": "arm-none-eabi-gdb.exe",
+      "servertype": "openocd",
+      "serverpath": "openocd.exe",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32f1x_ch.cfg"
+      ],
+      "svdFile": "${workspaceFolder}/linker/STM32F103.svd",
+      
+      // ===== Ключевые настройки для Live Watch =====
+      "liveWatch": {
+        "enabled": true,
+        "refreshRate": 1,           // Частота обновления (сек)
+        "samplesPerSecond": 10,     // Частота семплирования
+        "substitutionRules": [
+          {
+            "match": "\\b(ADC|TIM|USART)\\w*", // Регулярка для периферии
+            "replace": "&->DR"      // Автоподстановка регистров
+          }
+        ]
+      },
+      
+      // ===== Дополнительные настройки GDB =====
+      "gdbInitCommands": [
+        "set mem inaccessible-by-default off", // Разрешить чтение всей памяти
+        "set print pretty on",                 // Красивое отображение структур
+        "monitor reset halt",                  // Остановка перед отладкой
+        "load"                                // Загрузка прошивки
+      ],
+      
+      "preLaunchTask": "Build Project",
+      "runToEntryPoint": "main",
+      
+      // ===== Оптимизация для работы с периферией =====
+      "overrideGDBServerCommands": [
+        "monitor reset init",       // Инициализация после сброса
+        "monitor arm semihosting enable" // Включение semihosting (опционально)
+      ],
+      
+      // ===== Настройки отображения переменных =====
+      "variablePresentation": {
+        "showStringValue": true,    // Показывать строки
+        "showNumArrays": 64         // Лимит элементов массива
+      }
+    }
+  ]
+}

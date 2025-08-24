@@ -1,0 +1,1 @@
+cmake -B build -S . -G Ninja -DCMAKE_TOOLCHAIN_FILE=./cmake/arm-none-eabi-gcc.cmake
